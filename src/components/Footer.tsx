@@ -15,10 +15,10 @@ export function Footer({ lang, profile }: { lang: Lang; profile: LocalProfile })
     { href: href(lang, "/#contact"), label: d.nav.contact },
   ];
   return (
-    <footer className="border-t border-line">
+    <footer className="border-t border-line bg-bg-2/80">
       <Container className="grid gap-10 py-14 sm:grid-cols-[1.5fr_1fr_1fr]">
         <div>
-          <p className="text-lg font-semibold tracking-tight">{profile.name}</p>
+          <p className="font-display text-2xl font-semibold tracking-tight text-sand">{profile.name}</p>
           <p className="mt-1 text-sm text-muted">
             {profile.role},{" "}
             <a href={profile.companyUrl} target="_blank" rel="noopener" className="text-ink underline-offset-4 hover:underline">

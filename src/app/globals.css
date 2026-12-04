@@ -1,52 +1,36 @@
 @import "tailwindcss";
 
-/* ───────────── Design tokens ─────────────
-   Neutral, high-contrast base + one confident accent (royal blue)
-   and a restrained gold for the "star" brand mark. */
+/* ───────────── Nature theme ─────────────
+   Deep forest green base, earthy brown & tan cards, cream type and a
+   soft peach call-to-action — inspired by botanical editorial design. */
 :root {
-  --bg: #fafaf9;
-  --surface: #ffffff;
-  --surface-2: #f3f3f1;
-  --ink: #0b0c0f;
-  --ink-2: #2a2d34;
-  --muted: #646a76;
-  --line: #e6e5e1;
-  --line-strong: #d6d4ce;
-  --accent: #2f55e4;
-  --accent-ink: #ffffff;
-  --accent-soft: #eaefff;
-  --gold: #c98a12;
-  --ring: rgba(47, 85, 228, 0.35);
-  --shadow: 0 1px 2px rgba(16, 18, 24, 0.04), 0 8px 24px -12px rgba(16, 18, 24, 0.12);
-  --shadow-lg: 0 2px 4px rgba(16, 18, 24, 0.04), 0 24px 48px -20px rgba(16, 18, 24, 0.22);
-  --grid: rgba(11, 12, 15, 0.05);
-  color-scheme: light;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #07080b;
-    --surface: #0e1015;
-    --surface-2: #151821;
-    --ink: #f4f5f7;
-    --ink-2: #d5d8de;
-    --muted: #9198a6;
-    --line: #1d2029;
-    --line-strong: #2a2e3a;
-    --accent: #7090ff;
-    --accent-ink: #07080b;
-    --accent-soft: #141b33;
-    --gold: #f0b64a;
-    --ring: rgba(112, 144, 255, 0.4);
-    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px -12px rgba(0, 0, 0, 0.6);
-    --shadow-lg: 0 2px 4px rgba(0, 0, 0, 0.3), 0 24px 48px -20px rgba(0, 0, 0, 0.8);
-    --grid: rgba(255, 255, 255, 0.045);
-    color-scheme: dark;
-  }
+  --bg: #1c4234;          /* deep forest */
+  --bg-2: #173829;        /* darker forest (footer, bands) */
+  --surface: #24503f;     /* green card */
+  --surface-2: #2c5d49;   /* raised green */
+  --ink: #f6ecdc;         /* cream text */
+  --ink-2: #e7dcc8;
+  --muted: #b7c6b1;       /* sage-muted text */
+  --line: rgba(246, 236, 220, 0.12);
+  --line-strong: rgba(246, 236, 220, 0.24);
+  --accent: #eec49a;      /* peach / sand */
+  --accent-ink: #3a2417;  /* dark brown text on peach */
+  --accent-soft: rgba(238, 196, 154, 0.14);
+  --gold: #e3b578;
+  --sage: #74a064;
+  --sage-2: #5f8a52;
+  --brown: #6b4330;
+  --brown-2: #4e2f21;
+  --tan: #c99d76;
+  --sand: #ead6ba;
+  --shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 10px 30px -12px rgba(8, 20, 14, 0.55);
+  --shadow-lg: 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 28px 60px -24px rgba(6, 16, 11, 0.75);
+  color-scheme: dark;
 }
 
 @theme inline {
   --color-bg: var(--bg);
+  --color-bg-2: var(--bg-2);
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
   --color-ink: var(--ink);
@@ -58,23 +42,36 @@
   --color-accent-ink: var(--accent-ink);
   --color-accent-soft: var(--accent-soft);
   --color-gold: var(--gold);
+  --color-sage: var(--sage);
+  --color-sage-2: var(--sage-2);
+  --color-brown: var(--brown);
+  --color-brown-2: var(--brown-2);
+  --color-tan: var(--tan);
+  --color-sand: var(--sand);
   --shadow-card: var(--shadow);
   --shadow-card-lg: var(--shadow-lg);
   --font-sans: var(--font-inter), var(--font-bangla), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display), var(--font-bangla), Georgia, serif;
   --font-bangla: var(--font-bangla), var(--font-inter), sans-serif;
 }
 
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  background: var(--bg);
 }
 body {
-  background: var(--bg);
   color: var(--ink);
   font-family: var(--font-inter), var(--font-bangla), ui-sans-serif, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
+  /* soft woven texture like the reference's fabric background */
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(120% 80% at 100% 0%, rgba(116, 160, 100, 0.18), transparent 60%),
+    radial-gradient(90% 70% at 0% 100%, rgba(107, 67, 48, 0.22), transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cg fill='none' stroke='%23f6ecdc' stroke-opacity='0.035' stroke-width='1.2'%3E%3Cpath d='M0 40c40-20 80 20 120 0s80 20 120 0'/%3E%3Cpath d='M0 100c40-20 80 20 120 0s80 20 120 0'/%3E%3Cpath d='M0 160c40-20 80 20 120 0s80 20 120 0'/%3E%3Cpath d='M0 220c40-20 80 20 120 0s80 20 120 0'/%3E%3C/g%3E%3C/svg%3E");
+  background-attachment: fixed, fixed, scroll;
 }
 html[lang="bn"] body {
   font-family: var(--font-bangla), var(--font-inter), sans-serif;
@@ -86,26 +83,43 @@ html[lang="bn"] body {
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
-  border-radius: 6px;
+  border-radius: 8px;
 }
 
-/* Subtle engineering grid used behind the hero */
-.bg-grid {
-  background-image:
-    linear-gradient(to right, var(--grid) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 40%, transparent 100%);
+/* Display headings: elegant serif in English, Hind Siliguri in Bangla */
+.font-display {
+  font-family: var(--font-display), Georgia, serif;
+  font-optical-sizing: auto;
 }
-.glow {
-  background:
-    radial-gradient(40% 50% at 20% 10%, color-mix(in oklab, var(--accent) 22%, transparent), transparent 70%),
-    radial-gradient(30% 40% at 85% 20%, color-mix(in oklab, var(--gold) 16%, transparent), transparent 70%);
+html[lang="bn"] .font-display {
+  font-family: var(--font-bangla), var(--font-display), serif;
 }
-
-/* Bangla text renders slightly larger for equal optical size */
 .bn-text {
   font-family: var(--font-bangla), var(--font-inter), sans-serif;
+}
+
+/* Peach pill button (reference CTA) */
+.btn-peach {
+  background: linear-gradient(180deg, #f5d3ad 0%, #e7b78a 100%);
+  color: var(--accent-ink);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.55) inset, 0 10px 24px -10px rgba(231, 183, 138, 0.7);
+}
+.btn-peach:hover {
+  filter: brightness(1.04);
+  transform: translateY(-1px);
+}
+
+/* Leaf-panel used for stats/feature bands */
+.leaf-panel {
+  background:
+    radial-gradient(60% 120% at 0% 0%, rgba(255, 255, 255, 0.06), transparent 60%),
+    linear-gradient(160deg, #2e6450 0%, #24503f 55%, #1f473a 100%);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Diagonal earthy block behind the hero */
+.earth-block {
+  background: linear-gradient(150deg, #7a4c35 0%, #5c3826 60%, #4a2c1e 100%);
 }
 
 /* Long-form article typography */
@@ -121,7 +135,6 @@ html[lang="bn"] body {
   font-weight: 700;
   line-height: 1.35;
   margin: 2.25rem 0 0.75rem;
-  letter-spacing: -0.01em;
 }
 .prose-ns h1 { font-size: 1.75rem; }
 .prose-ns h2 { font-size: 1.45rem; }
@@ -132,7 +145,7 @@ html[lang="bn"] body {
 .prose-ns ul { list-style: disc; }
 .prose-ns ol { list-style: decimal; }
 .prose-ns li { margin: 0.35rem 0; }
-.prose-ns li::marker { color: var(--muted); }
+.prose-ns li::marker { color: var(--accent); }
 .prose-ns a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 .prose-ns strong { font-weight: 700; color: var(--ink); }
 .prose-ns blockquote {
@@ -141,23 +154,27 @@ html[lang="bn"] body {
   color: var(--muted);
   margin: 0 0 1.15rem;
 }
-.prose-ns img { border-radius: 14px; margin: 1.5rem 0; max-width: 100%; height: auto; border: 1px solid var(--line); }
+.prose-ns img { border-radius: 18px; margin: 1.5rem 0; max-width: 100%; height: auto; }
 .prose-ns code { background: var(--surface-2); padding: 0.1rem 0.35rem; border-radius: 6px; font-size: 0.9em; }
-.prose-ns pre { background: var(--surface-2); padding: 1rem; border-radius: 12px; overflow-x: auto; margin: 0 0 1.15rem; }
+.prose-ns pre { background: var(--bg-2); padding: 1rem; border-radius: 12px; overflow-x: auto; margin: 0 0 1.15rem; }
 .prose-ns table { width: 100%; border-collapse: collapse; margin: 0 0 1.15rem; display: block; overflow-x: auto; }
 .prose-ns th,
-.prose-ns td { border: 1px solid var(--line); padding: 0.5rem 0.75rem; text-align: left; }
+.prose-ns td { border: 1px solid var(--line-strong); padding: 0.5rem 0.75rem; text-align: left; }
 .prose-ns hr { border-color: var(--line); margin: 2rem 0; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .fade-up {
-    animation: fade-up 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  }
+  .fade-up { animation: fade-up 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
   .fade-up-2 { animation-delay: 0.08s; }
   .fade-up-3 { animation-delay: 0.16s; }
   .fade-up-4 { animation-delay: 0.24s; }
+  .sway { animation: sway 7s ease-in-out infinite; transform-origin: 50% 100%; }
+  .sway-slow { animation: sway 10s ease-in-out infinite reverse; transform-origin: 50% 100%; }
 }
 @keyframes fade-up {
-  from { opacity: 0; transform: translateY(12px); }
+  from { opacity: 0; transform: translateY(14px); }
   to { opacity: 1; transform: none; }
+}
+@keyframes sway {
+  0%, 100% { rotate: 0deg; }
+  50% { rotate: 3deg; }
 }

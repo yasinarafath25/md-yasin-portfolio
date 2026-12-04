@@ -28,7 +28,7 @@ export default async function BlogPage({ params }: Props) {
     <Container className="py-16 sm:py-24">
       <div className="mb-14 max-w-2xl">
         <Eyebrow>{d.writing.eyebrow}</Eyebrow>
-        <h1 className="text-4xl font-semibold leading-[1.1] tracking-tight text-balance sm:text-5xl">{d.writing.title}</h1>
+        <h1 className="font-display text-4xl font-semibold leading-[1.1] tracking-tight text-sand text-balance sm:text-5xl">{d.writing.title}</h1>
       </div>
       {articles.length ? (
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

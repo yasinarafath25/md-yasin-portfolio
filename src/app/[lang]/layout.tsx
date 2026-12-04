@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Hind_Siliguri, Inter } from "next/font/google";
+import { Fraunces, Hind_Siliguri, Inter } from "next/font/google";
 import { notFound } from "next/navigation";
 import "../globals.css";
 import { Nav } from "@/components/Nav";
@@ -10,6 +10,7 @@ import { getLocalizedProfile } from "@/lib/localize";
 import { SITE_URL } from "@/lib/site";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const display = Fraunces({ subsets: ["latin"], variable: "--font-display", display: "swap", axes: ["SOFT", "opsz"] });
 const bangla = Hind_Siliguri({
   subsets: ["bengali", "latin"],
   weight: ["400", "500", "600", "700"],
@@ -26,10 +27,8 @@ export function generateStaticParams() {
 }
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fafaf9" },
-    { media: "(prefers-color-scheme: dark)", color: "#07080b" },
-  ],
+  themeColor: "#1c4234",
+  colorScheme: "dark",
 };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -90,7 +89,7 @@ export default async function LangLayout({ children, params }: Props) {
 
   return (
     <html lang={lang}>
-      <body className={`${inter.variable} ${bangla.variable} flex min-h-screen flex-col`}>
+      <body className={`${inter.variable} ${display.variable} ${bangla.variable} flex min-h-screen flex-col`}>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
         <Nav lang={lang} name={profile.name} initials={initials(profile.name)} labels={d.nav} />
         <main className="flex-1">{children}</main>

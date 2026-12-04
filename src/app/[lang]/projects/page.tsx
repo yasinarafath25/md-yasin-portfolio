@@ -31,7 +31,7 @@ export default async function ProjectsPage({ params }: Props) {
     <Container className="py-16 sm:py-24">
       <div className="mb-14 max-w-2xl">
         <Eyebrow>{d.work.eyebrow}</Eyebrow>
-        <h1 className="text-4xl font-semibold leading-[1.1] tracking-tight text-balance sm:text-5xl">{d.work.title}</h1>
+        <h1 className="font-display text-4xl font-semibold leading-[1.1] tracking-tight text-sand text-balance sm:text-5xl">{d.work.title}</h1>
         <p className="mt-4 text-base leading-relaxed text-muted">{d.work.subtitle}</p>
       </div>
       {projects.length === 0 && <EmptyState text={d.work.empty} />}

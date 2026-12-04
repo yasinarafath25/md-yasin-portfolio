@@ -29,14 +29,14 @@ export function Nav({ lang, name, initials, labels }: { lang: Lang; name: string
   ];
 
   const LangSwitch = ({ className = "" }: { className?: string }) => (
-    <div className={`inline-flex items-center rounded-full border border-line bg-surface p-0.5 text-xs font-medium ${className}`}>
+    <div className={`inline-flex items-center rounded-full bg-white/5 p-0.5 text-xs font-medium ring-1 ring-white/10 ${className}`}>
       {(["en", "bn"] as const).map((l) => (
         <Link
           key={l}
           href={switchPath(pathname, l)}
           hrefLang={l}
           aria-current={l === lang ? "true" : undefined}
-          className={`rounded-full px-2.5 py-1 transition ${l === lang ? "bg-ink text-bg" : "text-muted hover:text-ink"}`}
+          className={`rounded-full px-2.5 py-1 transition ${l === lang ? "bg-accent text-accent-ink" : "text-muted hover:text-ink"}`}
         >
           {l === "en" ? "EN" : "বাংলা"}
         </Link>
@@ -47,12 +47,12 @@ export function Nav({ lang, name, initials, labels }: { lang: Lang; name: string
   return (
     <header
       className={`sticky top-0 z-40 transition-[background,border-color,box-shadow] duration-300 ${
-        scrolled || open ? "border-b border-line bg-bg/80 backdrop-blur-xl" : "border-b border-transparent"
+        scrolled || open ? "border-b border-line bg-bg/85 backdrop-blur-xl" : "border-b border-transparent"
       }`}
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
         <Link href={href(lang, "/")} className="group flex items-center gap-2.5" aria-label={name}>
-          <span className="relative flex h-8 w-8 items-center justify-center rounded-lg bg-ink text-[11px] font-bold tracking-wide text-bg">
+          <span className="relative flex h-8 w-8 items-center justify-center rounded-full bg-sand text-[11px] font-bold tracking-wide text-brown-2">
             {initials}
             <span className="absolute -right-1 -top-1 text-[10px] text-gold" aria-hidden>
               ✦
@@ -73,7 +73,7 @@ export function Nav({ lang, name, initials, labels }: { lang: Lang; name: string
           <LangSwitch />
           <Link
             href={href(lang, "/#contact")}
-            className="inline-flex items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-sm font-medium text-bg transition hover:opacity-85"
+            className="inline-flex items-center gap-1.5 btn-peach rounded-full px-4 py-2 text-sm font-semibold transition"
           >
             {labels.cta}
             <Icon name="arrowUpRight" className="h-3.5 w-3.5" />
@@ -85,7 +85,7 @@ export function Nav({ lang, name, initials, labels }: { lang: Lang; name: string
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-label="Menu"
-          className="flex h-9 w-9 items-center justify-center rounded-full border border-line bg-surface md:hidden"
+          className="flex h-10 w-10 items-center justify-center rounded-full bg-white/5 ring-1 ring-white/10 md:hidden"
         >
           <Icon name={open ? "close" : "menu"} className="h-4 w-4" />
         </button>

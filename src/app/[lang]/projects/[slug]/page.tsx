@@ -55,7 +55,7 @@ export default async function ProjectPage({ params }: Props) {
   return (
     <article>
       <div className="relative overflow-hidden border-b border-line">
-        <div aria-hidden className="bg-grid pointer-events-none absolute inset-0" />
+        <div aria-hidden className="earth-block pointer-events-none absolute -right-24 top-0 hidden h-full w-[38%] -skew-x-[14deg] opacity-70 lg:block" />
         <Container className="relative pb-12 pt-10 sm:pt-14">
           <Link href={href(lang, "/projects")} className="inline-flex items-center gap-1.5 text-sm text-muted transition hover:text-ink">
             <Icon name="arrowLeft" className="h-4 w-4" />
@@ -63,7 +63,7 @@ export default async function ProjectPage({ params }: Props) {
           </Link>
           <div className="mt-8 max-w-3xl">
             <Chip>{project.category}</Chip>
-            <h1 className="mt-4 text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl">{project.title}</h1>
+            <h1 className="font-display mt-4 text-4xl font-semibold leading-[1.08] tracking-tight text-sand sm:text-5xl">{project.title}</h1>
             <p className={`mt-5 text-lg leading-relaxed text-muted sm:text-xl ${bn(project.short_description)}`}>{project.short_description}</p>
           </div>
           <div className="mt-8 flex flex-wrap gap-3">
@@ -135,7 +135,7 @@ export default async function ProjectPage({ params }: Props) {
                 href={`${profile.companyUrl}/projects`}
                 target="_blank"
                 rel="noopener"
-                className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-bg transition hover:opacity-85"
+                className="mt-5 inline-flex w-full items-center justify-center gap-2 btn-peach rounded-full px-5 py-2.5 text-sm font-semibold transition"
               >
                 {d.project.buy}
                 <Icon name="arrowUpRight" className="h-4 w-4" />
