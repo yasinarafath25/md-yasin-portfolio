@@ -1,62 +1,60 @@
-# 🚀 Md Yasin — Modern Developer Portfolio & Live Admin Dashboard
+# Founder Portfolio — Nine Star Technologies
 
-[![Vercel Deployment](https://img.shields.io/badge/Deploy%20with-Vercel-000000.svg?style=for-the-badge&logo=vercel)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fyasinarafath25%2Fmd-yasin-portfolio)
-[![React 19](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react)](https://react.dev)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178C6?style=for-the-badge&logo=typescript)](https://www.typescriptlang.org/)
-[![Tailwind CSS v4](https://img.shields.io/badge/Tailwind-v4-06B6D4?style=for-the-badge&logo=tailwindcss)](https://tailwindcss.com/)
-[![Three.js](https://img.shields.io/badge/Three.js-Solar%20System-black?style=for-the-badge&logo=three.js)](https://threejs.org/)
+Nine Star Technologies-এর প্রতিষ্ঠাতার ব্যক্তিগত পোর্টফোলিও। প্রজেক্ট, ব্লগ, সার্ভিস, পরিসংখ্যান আর যোগাযোগের তথ্য
+সরাসরি **ninestarbd.com-এর ব্যাকএন্ড API** থেকে আসে। তাই 9 Star অ্যাডমিন প্যানেলে কিছু যোগ বা বদল করলে
+পোর্টফোলিওতে নিজে নিজে দেখা যায়।
 
-An automated, ultra-modern portfolio website engineered with React 19, TypeScript, Tailwind CSS, Three.js 3D Solar System interactive visuals, and a **Live Content Management Admin Panel**.
+## কোন তথ্য কোথা থেকে আসে
 
----
+| পোর্টফোলিওর অংশ | উৎস | কোথায় বদলাবেন |
+|---|---|---|
+| প্রজেক্ট (অ্যাপ, ওয়েবসাইট, ডেমো) | `GET /api/v1/projects` | 9 Star অ্যাডমিন → Projects |
+| ব্লগ | `GET /api/v1/articles` | 9 Star অ্যাডমিন → Articles |
+| সার্ভিস | `GET /api/v1/services` | 9 Star অ্যাডমিন → Services |
+| পরিসংখ্যান, ইমেইল, WhatsApp, সোশ্যাল লিংক, লোগো | `GET /api/v1/settings` | 9 Star অ্যাডমিন → Settings |
+| নাম, ছবি, বায়ো, স্কিল, টাইমলাইন, শিক্ষা, সোশ্যাল | `settings.founder_profile` | 9 Star অ্যাডমিন → **Founder Profile (পোর্টফোলিও)** |
 
-## ✨ Features
+অ্যাডমিনে Founder Profile একবারও সেভ না হলে, বা কোনো ঘর ফাঁকা থাকলে, `src/config/profile.ts`-এর মান দেখায়।
 
-- **🎛️ Live Admin Panel (`/admin`):** Complete in-browser CMS to update Projects, Apps, Tech Skills, Innovation Ideas, and Profile info without writing any code.
-- **🌌 Interactive 3D Solar System (Three.js):** Dynamic skill spheres orbiting in 3D space with real-time physics and lighting.
-- **📱 Works & Apps Showcase:** Category filtering, live demo launch, GitHub repository links, and interactive project detail modals.
-- **💡 Innovation & Ideas Lab:** Showcase upcoming products, ongoing prototypes, and R&D status (MVP Ready, In Development, Concept).
-- **📬 Client Booking & Inbox:** Integrated meeting schedule modal with client message routing and database persistence.
-- **⚡ Vercel Serverless Ready:** Preconfigured `vercel.json` with zero-config serverless API routes (`/api/send-booking`, `/api/health`).
-- **🔄 Instant Cloud Sync:** Firebase Firestore live listener with automatic fallback.
+API-র ঠিকানা: `src/lib/api.ts`। `demo_email` / `demo_password` ইচ্ছে করে পোর্টফোলিওতে আনা হয় না।
 
----
+## কত দ্রুত আপডেট হয়
 
-## 🚀 1-Click Vercel Deployment
+- **নিজে নিজে:** প্রতি ৬০ সেকেন্ডে (`REVALIDATE_SECONDS`) নতুন ডেটা চেক করে।
+- **সাথে সাথে:** 9 Star ব্যাকএন্ডে (`clone web/src/utils/portfolio.ts`) অ্যাডমিনের যেকোনো Save-এর পর
+  পোর্টফোলিওর `/api/revalidate`-এ POST করা হয়। চালু করতে ব্যাকএন্ডে দুটো secret দিন:
 
-Deploy your portfolio to Vercel in seconds:
+  ```bash
+  npx wrangler secret put PORTFOLIO_REVALIDATE_URL      # https://<portfolio-domain>/api/revalidate
+  npx wrangler secret put PORTFOLIO_REVALIDATE_SECRET   # পোর্টফোলিওর REVALIDATE_SECRET-এর মতো একই মান
+  ```
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fyasinarafath25%2Fmd-yasin-portfolio)
-
-### Deploy Manually:
-1. Go to [vercel.com/new](https://vercel.com/new).
-2. Select **`yasinarafath25/md-yasin-portfolio`** and click **Import**.
-3. Framework: **Vite** (auto-detected).
-4. Click **Deploy**.
-
----
-
-## 🔐 Admin Panel Guide
-
-1. **Access URL:** Navigate to `https://<your-domain>/admin` or click the **Admin** button in the footer.
-2. **Default Master PIN:** `7860`
-3. **Change PIN:** Log in > go to **Settings** > update your Security PIN anytime.
-
----
-
-## 🛠️ Local Development
+## লোকালি চালানো
 
 ```bash
-# Install dependencies
 npm install
-
-# Start local development server
-npm run dev
-
-# Build for production
-npm run build
+npm run dev        # http://localhost:3000
 ```
 
----
+## Cloudflare-এ deploy
 
-Developed with ❤️ for **Md Yasin**.
+একবারের সেটআপ:
+
+```bash
+npx wrangler login
+npx wrangler kv namespace create portfolio-cache
+```
+
+যে `id` পাবেন সেটা `wrangler.jsonc`-এর দুই জায়গায় `REPLACE_WITH_KV_NAMESPACE_ID`-এর বদলে বসান।
+`NEXT_PUBLIC_SITE_URL`-এ আপনার আসল ডোমেইন দিন। তারপর:
+
+```bash
+npx wrangler secret put REVALIDATE_SECRET
+npm run deploy
+```
+
+শেষে Cloudflare ড্যাশবোর্ড → Workers → `founder-portfolio` → Settings → Domains থেকে নিজের ডোমেইন যোগ করুন।
+
+> নোট: OpenNext Windows-এ পুরোপুরি সমর্থিত না। deploy-এ সমস্যা হলে WSL থেকে, অথবা GitHub-এ push করে
+> Cloudflare Workers Builds দিয়ে deploy করুন (Build command: `npx opennextjs-cloudflare build`,
+> Deploy command: `npx opennextjs-cloudflare deploy`)।

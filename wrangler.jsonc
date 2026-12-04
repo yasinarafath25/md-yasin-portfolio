@@ -1,0 +1,25 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "main": ".open-next/worker.js",
+  "name": "founder-portfolio",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    // নিজের দিকেই রেফারেন্স — নাম অবশ্যই উপরের "name"-এর সাথে মিলতে হবে
+    { "binding": "WORKER_SELF_REFERENCE", "service": "founder-portfolio" }
+  ],
+  "kv_namespaces": [
+    // TODO: `npx wrangler kv namespace create portfolio-cache` চালিয়ে যে id পাবেন, দুই জায়গাতেই বসান
+    { "binding": "NEXT_INC_CACHE_KV", "id": "REPLACE_WITH_KV_NAMESPACE_ID" },
+    { "binding": "NEXT_TAG_CACHE_KV", "id": "REPLACE_WITH_KV_NAMESPACE_ID" }
+  ],
+  "vars": {
+    "REVALIDATE_SECONDS": "60",
+    "NEXT_PUBLIC_SITE_URL": "https://yourname.com"
+  }
+  // REVALIDATE_SECRET গোপন রাখতে: npx wrangler secret put REVALIDATE_SECRET
+}

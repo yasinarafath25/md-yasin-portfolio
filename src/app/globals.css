@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #f7f6f2;
+  --surface: #ffffff;
+  --surface-2: #efede6;
+  --ink: #141a2b;
+  --muted: #5b6275;
+  --line: #e1ded4;
+  --brand: #1d3a8a;
+  --brand-ink: #ffffff;
+  --gold: #c8901a;
+  --gold-soft: #fbf1db;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0c1020;
+    --surface: #131a30;
+    --surface-2: #1a2240;
+    --ink: #eef0f7;
+    --muted: #a3aac0;
+    --line: #26304f;
+    --brand: #8aa8ff;
+    --brand-ink: #0c1020;
+    --gold: #f0b740;
+    --gold-soft: #2a2414;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-brand-ink: var(--brand-ink);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --font-sans: var(--font-poppins), var(--font-bangla), system-ui, sans-serif;
+  --font-bangla: var(--font-bangla);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-poppins), var(--font-bangla), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ব্লগের মার্কডাউন লেখার স্টাইল */
+.prose-ns {
+  line-height: 1.85;
+  font-size: 1.0625rem;
+}
+.prose-ns h1,
+.prose-ns h2,
+.prose-ns h3 {
+  font-weight: 700;
+  line-height: 1.35;
+  margin: 2rem 0 0.75rem;
+}
+.prose-ns h1 { font-size: 1.75rem; }
+.prose-ns h2 { font-size: 1.45rem; }
+.prose-ns h3 { font-size: 1.2rem; }
+.prose-ns p { margin: 0 0 1.1rem; }
+.prose-ns ul,
+.prose-ns ol { margin: 0 0 1.1rem 1.4rem; }
+.prose-ns ul { list-style: disc; }
+.prose-ns ol { list-style: decimal; }
+.prose-ns li { margin: 0.3rem 0; }
+.prose-ns a { color: var(--brand); text-decoration: underline; text-underline-offset: 3px; }
+.prose-ns strong { font-weight: 700; }
+.prose-ns blockquote {
+  border-left: 3px solid var(--gold);
+  padding: 0.25rem 0 0.25rem 1rem;
+  color: var(--muted);
+  margin: 0 0 1.1rem;
+}
+.prose-ns img { border-radius: 12px; margin: 1.5rem 0; max-width: 100%; height: auto; }
+.prose-ns code { background: var(--surface-2); padding: 0.1rem 0.35rem; border-radius: 6px; font-size: 0.9em; }
+.prose-ns pre { background: var(--surface-2); padding: 1rem; border-radius: 12px; overflow-x: auto; margin: 0 0 1.1rem; }
+.prose-ns table { width: 100%; border-collapse: collapse; margin: 0 0 1.1rem; display: block; overflow-x: auto; }
+.prose-ns th,
+.prose-ns td { border: 1px solid var(--line); padding: 0.5rem 0.75rem; text-align: left; }
+.prose-ns hr { border-color: var(--line); margin: 2rem 0; }
