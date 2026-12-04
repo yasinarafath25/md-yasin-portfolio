@@ -1,3 +1,4 @@
+import { SITE_URL } from "@/lib/site";
 import type { Metadata } from "next";
 import { Hind_Siliguri, Poppins } from "next/font/google";
 import "./globals.css";
@@ -16,7 +17,7 @@ const bangla = Hind_Siliguri({
   variable: "--font-bangla",
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+const siteUrl = SITE_URL;
 
 export async function generateMetadata(): Promise<Metadata> {
   const profile = await getProfile();
