@@ -249,10 +249,10 @@ export async function getProfile(): Promise<Profile> {
   };
 }
 
-export function formatDate(iso: string) {
+export function formatDate(iso: string, lang: "en" | "bn" = "en") {
   const d = new Date(iso.includes("T") ? iso : iso.replace(" ", "T") + "Z");
   if (Number.isNaN(d.getTime())) return "";
-  return d.toLocaleDateString("bn-BD", { year: "numeric", month: "long", day: "numeric" });
+  return d.toLocaleDateString(lang === "bn" ? "bn-BD" : "en-US", { year: "numeric", month: "short", day: "numeric" });
 }
 
 export function formatTaka(n: number | null) {

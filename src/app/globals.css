@@ -1,30 +1,47 @@
 @import "tailwindcss";
 
+/* ───────────── Design tokens ─────────────
+   Neutral, high-contrast base + one confident accent (royal blue)
+   and a restrained gold for the "star" brand mark. */
 :root {
-  --bg: #f7f6f2;
+  --bg: #fafaf9;
   --surface: #ffffff;
-  --surface-2: #efede6;
-  --ink: #141a2b;
-  --muted: #5b6275;
-  --line: #e1ded4;
-  --brand: #1d3a8a;
-  --brand-ink: #ffffff;
-  --gold: #c8901a;
-  --gold-soft: #fbf1db;
+  --surface-2: #f3f3f1;
+  --ink: #0b0c0f;
+  --ink-2: #2a2d34;
+  --muted: #646a76;
+  --line: #e6e5e1;
+  --line-strong: #d6d4ce;
+  --accent: #2f55e4;
+  --accent-ink: #ffffff;
+  --accent-soft: #eaefff;
+  --gold: #c98a12;
+  --ring: rgba(47, 85, 228, 0.35);
+  --shadow: 0 1px 2px rgba(16, 18, 24, 0.04), 0 8px 24px -12px rgba(16, 18, 24, 0.12);
+  --shadow-lg: 0 2px 4px rgba(16, 18, 24, 0.04), 0 24px 48px -20px rgba(16, 18, 24, 0.22);
+  --grid: rgba(11, 12, 15, 0.05);
+  color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0c1020;
-    --surface: #131a30;
-    --surface-2: #1a2240;
-    --ink: #eef0f7;
-    --muted: #a3aac0;
-    --line: #26304f;
-    --brand: #8aa8ff;
-    --brand-ink: #0c1020;
-    --gold: #f0b740;
-    --gold-soft: #2a2414;
+    --bg: #07080b;
+    --surface: #0e1015;
+    --surface-2: #151821;
+    --ink: #f4f5f7;
+    --ink-2: #d5d8de;
+    --muted: #9198a6;
+    --line: #1d2029;
+    --line-strong: #2a2e3a;
+    --accent: #7090ff;
+    --accent-ink: #07080b;
+    --accent-soft: #141b33;
+    --gold: #f0b64a;
+    --ring: rgba(112, 144, 255, 0.4);
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px -12px rgba(0, 0, 0, 0.6);
+    --shadow-lg: 0 2px 4px rgba(0, 0, 0, 0.3), 0 24px 48px -20px rgba(0, 0, 0, 0.8);
+    --grid: rgba(255, 255, 255, 0.045);
+    color-scheme: dark;
   }
 }
 
@@ -33,60 +50,114 @@
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
   --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
   --color-muted: var(--muted);
   --color-line: var(--line);
-  --color-brand: var(--brand);
-  --color-brand-ink: var(--brand-ink);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
   --color-gold: var(--gold);
-  --color-gold-soft: var(--gold-soft);
-  --font-sans: var(--font-poppins), var(--font-bangla), system-ui, sans-serif;
-  --font-bangla: var(--font-bangla);
+  --shadow-card: var(--shadow);
+  --shadow-card-lg: var(--shadow-lg);
+  --font-sans: var(--font-inter), var(--font-bangla), ui-sans-serif, system-ui, sans-serif;
+  --font-bangla: var(--font-bangla), var(--font-inter), sans-serif;
 }
 
 html {
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
-
 body {
   background: var(--bg);
   color: var(--ink);
-  font-family: var(--font-poppins), var(--font-bangla), system-ui, sans-serif;
+  font-family: var(--font-inter), var(--font-bangla), ui-sans-serif, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+html[lang="bn"] body {
+  font-family: var(--font-bangla), var(--font-inter), sans-serif;
+}
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
 }
 
-/* ব্লগের মার্কডাউন লেখার স্টাইল */
+/* Subtle engineering grid used behind the hero */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, var(--grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 40%, transparent 100%);
+}
+.glow {
+  background:
+    radial-gradient(40% 50% at 20% 10%, color-mix(in oklab, var(--accent) 22%, transparent), transparent 70%),
+    radial-gradient(30% 40% at 85% 20%, color-mix(in oklab, var(--gold) 16%, transparent), transparent 70%);
+}
+
+/* Bangla text renders slightly larger for equal optical size */
+.bn-text {
+  font-family: var(--font-bangla), var(--font-inter), sans-serif;
+}
+
+/* Long-form article typography */
 .prose-ns {
   line-height: 1.85;
-  font-size: 1.0625rem;
+  font-size: 1.075rem;
+  color: var(--ink-2);
 }
 .prose-ns h1,
 .prose-ns h2,
 .prose-ns h3 {
+  color: var(--ink);
   font-weight: 700;
   line-height: 1.35;
-  margin: 2rem 0 0.75rem;
+  margin: 2.25rem 0 0.75rem;
+  letter-spacing: -0.01em;
 }
 .prose-ns h1 { font-size: 1.75rem; }
 .prose-ns h2 { font-size: 1.45rem; }
 .prose-ns h3 { font-size: 1.2rem; }
-.prose-ns p { margin: 0 0 1.1rem; }
+.prose-ns p { margin: 0 0 1.15rem; }
 .prose-ns ul,
-.prose-ns ol { margin: 0 0 1.1rem 1.4rem; }
+.prose-ns ol { margin: 0 0 1.15rem 1.4rem; }
 .prose-ns ul { list-style: disc; }
 .prose-ns ol { list-style: decimal; }
-.prose-ns li { margin: 0.3rem 0; }
-.prose-ns a { color: var(--brand); text-decoration: underline; text-underline-offset: 3px; }
-.prose-ns strong { font-weight: 700; }
+.prose-ns li { margin: 0.35rem 0; }
+.prose-ns li::marker { color: var(--muted); }
+.prose-ns a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.prose-ns strong { font-weight: 700; color: var(--ink); }
 .prose-ns blockquote {
-  border-left: 3px solid var(--gold);
+  border-left: 3px solid var(--accent);
   padding: 0.25rem 0 0.25rem 1rem;
   color: var(--muted);
-  margin: 0 0 1.1rem;
+  margin: 0 0 1.15rem;
 }
-.prose-ns img { border-radius: 12px; margin: 1.5rem 0; max-width: 100%; height: auto; }
+.prose-ns img { border-radius: 14px; margin: 1.5rem 0; max-width: 100%; height: auto; border: 1px solid var(--line); }
 .prose-ns code { background: var(--surface-2); padding: 0.1rem 0.35rem; border-radius: 6px; font-size: 0.9em; }
-.prose-ns pre { background: var(--surface-2); padding: 1rem; border-radius: 12px; overflow-x: auto; margin: 0 0 1.1rem; }
-.prose-ns table { width: 100%; border-collapse: collapse; margin: 0 0 1.1rem; display: block; overflow-x: auto; }
+.prose-ns pre { background: var(--surface-2); padding: 1rem; border-radius: 12px; overflow-x: auto; margin: 0 0 1.15rem; }
+.prose-ns table { width: 100%; border-collapse: collapse; margin: 0 0 1.15rem; display: block; overflow-x: auto; }
 .prose-ns th,
 .prose-ns td { border: 1px solid var(--line); padding: 0.5rem 0.75rem; text-align: left; }
 .prose-ns hr { border-color: var(--line); margin: 2rem 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .fade-up {
+    animation: fade-up 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .fade-up-2 { animation-delay: 0.08s; }
+  .fade-up-3 { animation-delay: 0.16s; }
+  .fade-up-4 { animation-delay: 0.24s; }
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
